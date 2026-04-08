@@ -110,10 +110,12 @@ export default function App() {
           <div className="notes">
             <h3>Notes</h3>
             <textarea
-              value={notes}
-              onChange={(e) => setNotes(e.target.value)}
-              placeholder="Write notes..."
-            />
+  value={notes}
+  onChange={(e) => {
+    setNotes(e.target.value);
+  }}
+  placeholder="Write notes..."
+/>
           </div>
 
           {/* Calendar Grid */}
