@@ -1,16 +1,56 @@
-# React + Vite
+# 📅 Interactive Wall Calendar Component
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A polished, responsive **React-based wall calendar UI** inspired by a physical hanging calendar.  
 
-Currently, two official plugins are available:
+## ✨ Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### 🧩 Core Features
+- 📆 **Wall Calendar Aesthetic**
+  - Realistic layout with hero image + diagonal cut design
+  - Month & year embedded inside a stylized blue section
 
-## React Compiler
+- 📅 **Date Range Selection**
+  - Select start and end dates
+  - Highlights full range with smooth visual feedback
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- 📝 **Notes Section**
+  - Write and persist notes using `localStorage`
+  - Styled like a real notepad
 
-## Expanding the ESLint configuration
+- 📱 **Responsive Design**
+  - Desktop: side-by-side layout
+  - Mobile: stacked layout with full usability
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### 🎨 UI/UX Enhancements
+- 🎬 **3D Page Flip Animation**
+  - Smooth transition between months using Framer Motion
+  - Mimics flipping a real calendar page
+
+- 🎯 **Weekend Highlighting**
+  - Saturday & Sunday styled distinctly
+
+- 📍 **Today Indicator**
+  - Current date highlighted for quick reference
+
+- 🎭 **Interactive States**
+  - Hover effects, tap animations, and smooth transitions
+
+---
+
+## 🛠 Tech Stack
+
+- **React.js**
+- **Framer Motion** (animations)
+- **CSS3** (custom styling, clip-path)
+- **LocalStorage** (data persistence)
+
+---
+
+## 🧠 Key Implementation Details
+
+- Custom date logic using JavaScript `Date`
+- Dynamic grid rendering for each month
+- `clip-path` used for diagonal calendar design
+- Range selection handled with state-based logic
+- 3D flip animation using `rotateY` and perspective
+
