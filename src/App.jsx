@@ -21,7 +21,6 @@ export default function App() {
   const [endDate, setEndDate] = useState(null);
   const [notes, setNotes] = useState("");
 
-  // 🔥 NEW: flip direction
   const [direction, setDirection] = useState(0);
 
   const daysInMonth = getDaysInMonth(year, month);
@@ -54,7 +53,6 @@ export default function App() {
     return startDate && endDate && day >= startDate && day <= endDate;
   };
 
-  // 🔥 UPDATED: flip logic
   const changeMonth = (dir) => {
     if (dir === "prev") {
       setDirection(-1);
@@ -78,14 +76,12 @@ export default function App() {
     <div className="container">
       <div className="calendar">
 
-        {/* Spiral */}
         <div className="spiral">
           {Array.from({ length: 18 }).map((_, i) => (
             <div key={i} className="dot"></div>
           ))}
         </div>
 
-        {/* Image Section */}
         <div className="image-section">
           <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee" />
 
@@ -103,10 +99,8 @@ export default function App() {
           </div>
         </div>
 
-        {/* Bottom */}
         <div className="bottom">
 
-          {/* Notes */}
           <div className="notes">
             <h3>Notes</h3>
             <textarea
@@ -118,10 +112,8 @@ export default function App() {
 />
           </div>
 
-          {/* Calendar Grid */}
           <div className="grid-section">
 
-            {/* Header */}
             <div className="header">
               <button onClick={() => changeMonth("prev")}>◀</button>
               <h2>
@@ -133,7 +125,6 @@ export default function App() {
               <button onClick={() => changeMonth("next")}>▶</button>
             </div>
 
-            {/* Days */}
             <div className="days">
               {["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map((d, i) => (
                 <div key={d} className={i >= 5 ? "weekend" : ""}>
@@ -142,7 +133,6 @@ export default function App() {
               ))}
             </div>
 
-            {/* 🔥 FLIP ANIMATION WRAPPER */}
             <motion.div
               key={month + "-" + year}
               initial={{ rotateY: direction * 90, opacity: 0 }}
@@ -152,12 +142,12 @@ export default function App() {
               style={{ transformStyle: "preserve-3d" }}
               className="dates"
             >
-              {/* Empty spaces */}
+         
               {Array.from({ length: firstDay }).map((_, i) => (
                 <div key={i}></div>
               ))}
 
-              {/* Dates */}
+       
               {Array.from({ length: daysInMonth }).map((_, i) => {
                 const day = i + 1;
 
@@ -193,7 +183,6 @@ export default function App() {
               })}
             </motion.div>
 
-            {/* Selected Range */}
             {startDate && endDate && (
               <p className="selected-text">
                 Selected: {startDate} → {endDate}
